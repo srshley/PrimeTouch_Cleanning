@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrimeTouch Cleaning - Professional, bonded and insured cleaning services. Your home deserves the best care.">
+  <meta name="stripe-pk" content="pk_test_YOUR_STRIPE_KEY">
+  <meta name="paypal-id" content="YOUR_PAYPAL_CLIENT_ID">
+  <title>PrimeTouch Cleaning - Premium Cleaning Service</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <!-- Logo -->
+        <a href="index.html" class="navbar-logo">
+          <img src="assets/logo.svg" alt="PrimeTouch Cleaning" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span style="display:none;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold)">PrimeTouch</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="navbar-nav">
+          <a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a>
+          <a href="services.html" class="nav-link" data-i18n="nav_services">Services</a>
+          <a href="booking.html" class="nav-link" data-i18n="nav_booking">Book Now</a>
+          <a href="about.html" class="nav-link" data-i18n="nav_about">About</a>
+          <a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </div>
+
+        <!-- Actions -->
+        <div class="navbar-actions">
+          <!-- Language Selector -->
+          <div class="dropdown">
+            <button class="theme-toggle" data-dropdown-trigger title="Language">🌐</button>
+            <div class="dropdown-menu">
+              <div class="dropdown-item" data-lang="en">English</div>
+              <div class="dropdown-item" data-lang="fr">Français</div>
+              <div class="dropdown-item" data-lang="es">Español</div>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle" title="Toggle theme">🌙</button>
+
+          <!-- Auth Buttons -->
+          <a href="login.html" class="btn btn-outline btn-sm" data-auth="guest" data-i18n="nav_login">Sign In</a>
+          
+          <!-- User Menu (when logged in) -->
+          <div class="dropdown" data-auth="user" style="display:none">
+            <button class="user-avatar-btn" data-dropdown-trigger>
+              <div class="user-avatar">U</div>
+              <span class="user-display-name">User</span>
+            </button>
+            <div class="dropdown-menu">
+              <a href="dashboard.html" class="dropdown-item">
+                <span>📊</span> <span data-i18n="nav_dashboard">Dashboard</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <div class="dropdown-item" onclick="Auth.logout()">
+                <span>🚪</span> <span data-i18n="nav_logout">Sign Out</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <a href="index.html" class="mobile-nav-link" data-i18n="nav_home">Home</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="nav_services">Services</a>
+      <a href="booking.html" class="mobile-nav-link" data-i18n="nav_booking">Book Now</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="nav_about">About</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="nav_contact">Contact</a>
+      <div class="divider"></div>
+      <a href="login.html" class="mobile-nav-link" data-auth="guest" data-i18n="nav_login">Sign In</a>
+      <a href="dashboard.html" class="mobile-nav-link" data-auth="user" style="display:none" data-i18n="nav_dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid-overlay"></div>
+    
+    <div class="container">
+      <div class="hero-content" data-reveal>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span data-i18n="hero_badge">Premium Cleaning Service</span>
+        </div>
+
+        <h1 class="display-xl hero-title" data-i18n="hero_title">
+          Your Home Deserves the <em>Best Care</em>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Professional, bonded and insured cleaning services. Satisfaction guaranteed on every visit.
+        </p>
+
+        <div class="hero-cta">
+          <a href="booking.html" class="btn btn-gold btn-lg" data-i18n="hero_book">Book a Cleaning</a>
+          <a href="services.html" class="btn btn-outline-gold btn-lg" data-i18n="hero_learn">Our Services</a>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <div class="hero-trust-value" data-count="2500" data-suffix="+">0</div>
+            <div class="hero-trust-label">Happy Clients</div>
+          </div>
+          <div class="hero-trust-item">
+            <div class="hero-trust-value" data-count="4.9" data-prefix="★ ">0</div>
+            <div class="hero-trust-label">Average Rating</div>
+          </div>
+          <div class="hero-trust-item">
+            <div class="hero-trust-value" data-count="100" data-suffix="%">0</div>
+            <div class="hero-trust-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FEATURED SERVICES
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">Our Services</div>
+        <h2 class="h1">Professional Cleaning Solutions</h2>
+        <p class="body-lg text-secondary">
+          Choose from our range of premium cleaning services tailored to your needs
+        </p>
+      </div>
+
+      <div id="services-grid" class="grid-3" data-reveal></div>
+
+      <div style="text-align:center;margin-top:var(--space-2xl)" data-reveal>
+        <a href="services.html" class="btn btn-outline-gold" data-i18n="learn_more">View All Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       WHY CHOOSE US
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">Why Choose Us</div>
+        <h2 class="h1">The PrimeTouch Difference</h2>
+      </div>
+
+      <div class="grid-4" data-reveal>
+        <div class="card card-flat">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-md)">✓</div>
+          <h3 class="h4" style="margin-bottom:var(--space-sm)">Licensed & Insured</h3>
+          <p class="body-sm text-secondary">Fully bonded, insured, and background-checked professionals</p>
+        </div>
+
+        <div class="card card-flat">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-md)">⭐</div>
+          <h3 class="h4" style="margin-bottom:var(--space-sm)">5-Star Service</h3>
+          <p class="body-sm text-secondary">4.9/5 average rating from 2,500+ satisfied customers</p>
+        </div>
+
+        <div class="card card-flat">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-md)">🌿</div>
+          <h3 class="h4" style="margin-bottom:var(--space-sm)">Eco-Friendly</h3>
+          <p class="body-sm text-secondary">Safe, non-toxic products that are pet and child friendly</p>
+        </div>
+
+        <div class="card card-flat">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-md)">💯</div>
+          <h3 class="h4" style="margin-bottom:var(--space-sm)">Satisfaction Guarantee</h3>
+          <p class="body-sm text-secondary">Not happy? We'll re-clean for free or refund 100%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       CTA SECTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="card card-navy" style="padding:var(--space-3xl) var(--space-xl);text-align:center" data-reveal>
+        <h2 class="h1" style="color:#fff;margin-bottom:var(--space-md)">Ready for a Spotless Home?</h2>
+        <p class="body-lg" style="color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto var(--space-xl)">
+          Book your first cleaning today and experience the PrimeTouch difference
+        </p>
+        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap">
+          <a href="booking.html" class="btn btn-gold btn-lg" data-i18n="book_now">Book Now</a>
+          <a href="contact.html" class="btn btn-outline-gold btn-lg" data-i18n="get_quote">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold);margin-bottom:var(--space-sm)">
+            PrimeTouch
+          </div>
+          <p class="footer-brand-desc">
+            Professional cleaning services with a personal touch. Making homes shine since 2018.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+            <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <div class="footer-col-title">Services</div>
+          <div class="footer-links">
+            <a href="services.html" class="footer-link">Home Cleaning</a>
+            <a href="services.html" class="footer-link">Office Cleaning</a>
+            <a href="services.html" class="footer-link">Deep Cleaning</a>
+            <a href="services.html" class="footer-link">Move In/Out</a>
+            <a href="services.html" class="footer-link">Eco-Friendly</a>
+          </div>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links">
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+            <a href="#" class="footer-link">Careers</a>
+            <a href="#" class="footer-link">Blog</a>
+            <a href="#" class="footer-link">Reviews</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item">
+            <span>📧</span>
+            <span>hello@primetouchcleaning.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span>
+            <span>+1 (555) 987-6543</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span>Miami, FL 33101</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          <span data-i18n="footer_rights">© 2024 PrimeTouch Cleaning. All rights reserved.</span>
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+        </div>
+        <div class="footer-ssl-badges">
+          <span class="ssl-badge" data-i18n="ssl_secure">🔒 SSL Secured</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services.js"></script>
+  <script>
+    // Initialize featured services on homepage
+    document.addEventListener('DOMContentLoaded', () => {
+      Services.renderServiceCards('#services-grid', null);
+    });
+  </script>
+</body>
+</html>

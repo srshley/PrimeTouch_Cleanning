@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - PrimeTouch Cleaning</title>
+  
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  <!-- Simple Nav -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--primary)">PrimeTouch</span>
+        </a>
+        <div class="navbar-actions">
+          <button class="theme-toggle">🌙</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Register Section -->
+  <section class="section">
+    <div class="container container-sm" style="padding-top:80px">
+      
+      <div style="text-align:center;margin-bottom:var(--space-2xl)">
+        <h1 class="h1">Create Your Account</h1>
+        <p class="body-lg text-secondary">Join PrimeTouch and experience premium cleaning</p>
+      </div>
+
+      <div class="card" style="max-width:560px;margin:0 auto">
+        <form id="register-form" onsubmit="return handleRegister(event)">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" id="first-name" class="form-input" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" id="last-name" class="form-input" placeholder="Doe" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-group">
+              <span class="input-icon">📧</span>
+              <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number (Optional)</label>
+            <div class="input-group">
+              <span class="input-icon">📞</span>
+              <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="password" class="form-input" placeholder="••••••••" required data-password-strength="password-strength">
+              <span class="input-suffix" onclick="togglePassword('password')">👁️</span>
+            </div>
+            <div id="password-strength"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="confirm-password" class="form-input" placeholder="••••••••" required>
+              <span class="input-suffix" onclick="togglePassword('confirm-password')">👁️</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-custom">
+              <input type="checkbox" id="terms" required>
+              <div class="checkbox-box"></div>
+              <span class="body-sm">I agree to the <a href="#" class="text-gold" style="text-decoration:underline">Terms of Service</a> and <a href="#" class="text-gold" style="text-decoration:underline">Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-custom">
+              <input type="checkbox" id="newsletter">
+              <div class="checkbox-box"></div>
+              <span class="body-sm">Send me cleaning tips and special offers</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-full btn-lg">
+            <span class="btn-text">Create Account</span>
+          </button>
+
+          <div class="divider-text" style="margin:var(--space-lg) 0">
+            <span>Or sign up with</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button type="button" class="btn btn-outline btn-full" onclick="App.toast('Coming soon!','info')">
+              <span>🔵</span> Continue with Google
+            </button>
+            <button type="button" class="btn btn-outline btn-full" onclick="App.toast('Coming soon!','info')">
+              <span>f</span> Continue with Facebook
+            </button>
+          </div>
+
+          <div style="text-align:center;margin-top:var(--space-lg)">
+            <span class="body-sm text-secondary">Already have an account?</span>
+            <a href="login.html" class="body-sm text-gold" style="font-weight:600;margin-left:6px">Sign in</a>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Benefits -->
+      <div class="grid-3" style="margin-top:var(--space-3xl);gap:var(--space-md)">
+        <div class="card card-flat text-center">
+          <div style="font-size:2rem;margin-bottom:var(--space-sm)">⚡</div>
+          <div style="font-weight:600;margin-bottom:4px">Easy Booking</div>
+          <div class="body-sm text-secondary">Book services in minutes</div>
+        </div>
+        <div class="card card-flat text-center">
+          <div style="font-size:2rem;margin-bottom:var(--space-sm)">💰</div>
+          <div style="font-weight:600;margin-bottom:4px">Best Prices</div>
+          <div class="body-sm text-secondary">Transparent pricing, no hidden fees</div>
+        </div>
+        <div class="card card-flat text-center">
+          <div style="font-size:2rem;margin-bottom:var(--space-sm)">⭐</div>
+          <div style="font-weight:600;margin-bottom:4px">Quality Guaranteed</div>
+          <div class="body-sm text-secondary">100% satisfaction or money back</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      
+      const data = {
+        firstName: document.getElementById('first-name').value,
+        lastName: document.getElementById('last-name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        password: document.getElementById('password').value,
+        confirmPassword: document.getElementById('confirm-password').value
+      };
+
+      if (!document.getElementById('terms').checked) {
+        App.toast('Please accept the Terms of Service', 'warning');
+        return;
+      }
+
+      App.setLoading(btn, true);
+
+      try {
+        await Auth.register(data);
+        setTimeout(() => window.location.href = 'login.html', 2000);
+      } catch (err) {
+        App.toast(err.message, 'error');
+        App.setLoading(btn, false);
+      }
+    }
+  </script>
+</body>
+</html>

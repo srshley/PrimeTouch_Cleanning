@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - PrimeTouch Cleaning</title>
+  
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+<body>
+
+  <div class="dash-shell">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold)">PrimeTouch</span>
+        </div>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">U</div>
+        <div style="flex:1;min-width:0">
+          <div class="sidebar-user-name">Loading...</div>
+          <div class="sidebar-user-role">client</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <a href="#overview" class="sidebar-link active" data-view="overview">
+          <span class="sidebar-link-icon">📊</span>
+          <span>Overview</span>
+        </a>
+        
+        <a href="#bookings" class="sidebar-link" data-view="bookings">
+          <span class="sidebar-link-icon">📋</span>
+          <span>My Bookings</span>
+          <span class="sidebar-link-badge">3</span>
+        </a>
+
+        <a href="#schedule" class="sidebar-link" data-view="schedule" data-auth="agent" style="display:none">
+          <span class="sidebar-link-icon">📅</span>
+          <span>Schedule</span>
+        </a>
+
+        <a href="#customers" class="sidebar-link" data-view="customers" data-auth="admin" style="display:none">
+          <span class="sidebar-link-icon">👥</span>
+          <span>Customers</span>
+        </a>
+
+        <a href="#agents" class="sidebar-link" data-view="agents" data-auth="admin" style="display:none">
+          <span class="sidebar-link-icon">🧑‍💼</span>
+          <span>Agents</span>
+        </a>
+
+        <a href="#reports" class="sidebar-link" data-view="reports" data-auth="admin" style="display:none">
+          <span class="sidebar-link-icon">📈</span>
+          <span>Reports</span>
+        </a>
+
+        <div class="sidebar-section-label">Account</div>
+
+        <a href="#profile" class="sidebar-link" data-view="profile">
+          <span class="sidebar-link-icon">👤</span>
+          <span>Profile</span>
+        </a>
+
+        <a href="#settings" class="sidebar-link" data-view="settings" data-auth="admin" style="display:none">
+          <span class="sidebar-link-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-logout" onclick="Auth.logout()">
+          <span>🚪</span>
+          <span>Sign Out</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="btn btn-icon btn-ghost">☰</button>
+          <h1 class="topbar-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <span class="topbar-search-icon">🔍</span>
+            <input type="text" placeholder="Search...">
+          </div>
+          <button class="notif-btn">
+            🔔
+            <span class="notif-dot"></span>
+          </button>
+          <button class="theme-toggle">🌙</button>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <div class="dash-page">
+        
+        <!-- Overview Panel (Client) -->
+        <div data-panel="overview" data-role="client">
+          <div class="dash-page-header">
+            <div>
+              <h2 class="dash-page-title">Overview</h2>
+              <div class="dash-page-subtitle">Welcome back! Here's your cleaning summary</div>
+            </div>
+            <a href="booking.html" class="btn btn-gold">
+              <span>➕</span> Book New Cleaning
+            </a>
+          </div>
+
+          <!-- KPIs -->
+          <div id="client-kpi-grid" class="kpi-grid"></div>
+
+          <!-- Upcoming Booking -->
+          <div class="card" style="margin-bottom:var(--space-xl)">
+            <div id="upcoming-booking"></div>
+          </div>
+
+          <!-- Recent Bookings -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="h4">Recent Bookings</h3>
+            </div>
+            <div id="client-bookings-table"></div>
+          </div>
+        </div>
+
+        <!-- Overview Panel (Admin) -->
+        <div data-panel="overview" data-role="admin" class="hidden">
+          <div class="dash-page-header">
+            <div>
+              <h2 class="dash-page-title">Admin Dashboard</h2>
+              <div class="dash-page-subtitle">Business overview & analytics</div>
+            </div>
+            <button class="btn btn-gold" onclick="AdminDash.exportReport()">
+              <span>📊</span> Export Report
+            </button>
+          </div>
+
+          <!-- Admin KPIs -->
+          <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+          <div class="grid-2" style="margin-top:var(--space-xl)">
+            <!-- Revenue Chart -->
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="h4">Revenue & Bookings</h3>
+                <select class="form-select" style="width:auto">
+                  <option>Last 6 Months</option>
+                  <option>Last Year</option>
+                </select>
+              </div>
+              <canvas id="revenue-chart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="h4">Recent Activity</h3>
+              </div>
+              <div id="activity-feed"></div>
+            </div>
+          </div>
+
+          <!-- Recent Bookings Table -->
+          <div class="card" style="margin-top:var(--space-xl)">
+            <div class="card-header">
+              <h3 class="h4">Recent Bookings</h3>
+            </div>
+            <div id="admin-bookings-table"></div>
+          </div>
+
+          <!-- Agents Grid -->
+          <div class="card" style="margin-top:var(--space-xl)">
+            <div class="card-header">
+              <h3 class="h4">Active Agents</h3>
+            </div>
+            <div id="agent-list" style="display:flex;flex-direction:column;gap:var(--space-sm)"></div>
+          </div>
+        </div>
+
+        <!-- Overview Panel (Agent) -->
+        <div data-panel="overview" data-role="agent" class="hidden">
+          <div class="dash-page-header">
+            <div>
+              <h2 class="dash-page-title">My Jobs</h2>
+              <div class="dash-page-subtitle">Today's schedule & upcoming work</div>
+            </div>
+          </div>
+
+          <!-- Agent KPIs -->
+          <div id="agent-kpi-grid" class="kpi-grid"></div>
+
+          <div class="grid-2" style="margin-top:var(--space-xl)">
+            <!-- Today's Jobs -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="h4">Today's Jobs</h3>
+              </div>
+              <div id="today-jobs"></div>
+            </div>
+
+            <!-- Week Schedule -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="h4">This Week</h3>
+              </div>
+              <div id="week-schedule"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookings Panel -->
+        <div data-panel="bookings" class="hidden">
+          <div class="dash-page-header">
+            <h2 class="dash-page-title">My Bookings</h2>
+          </div>
+          <div id="client-bookings-table"></div>
+        </div>
+
+        <!-- Profile Panel -->
+        <div data-panel="profile" class="hidden">
+          <div class="dash-page-header">
+            <h2 class="dash-page-title">Profile Settings</h2>
+          </div>
+          <div class="card">
+            <p class="text-secondary">Profile settings coming soon...</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay"></div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/dashboard/index.js"></script>
+</body>
+</html>

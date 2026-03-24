@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- Background -->
+  <rect width="200" height="60" fill="none"/>
+  
+  <!-- "PT" Monogram with green theme -->
+  <g transform="translate(10, 15)">
+    <circle cx="15" cy="15" r="14" fill="#46841E" opacity="0.15"/>
+    <text x="15" y="23" font-family="'Cormorant Garamond', Georgia, serif" font-size="24" font-weight="700" fill="#46841E" text-anchor="middle">PT</text>
+  </g>
+  
+  <!-- Text -->
+  <text x="45" y="28" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-weight="700" fill="#46841E">PrimeTouch</text>
+  <text x="45" y="45" font-family="'DM Sans', sans-serif" font-size="9" font-weight="400" fill="#8A92B2" letter-spacing="2">CLEANING SERVICES</text>
+</svg>
